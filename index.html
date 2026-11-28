@@ -318,34 +318,44 @@ section .tag{background:color-mix(in srgb,var(--p1) 16%,transparent);color:var(-
 .cf-dot.on{width:30px;background:linear-gradient(90deg,var(--p1),var(--p2))}
 .cf-count{font:500 .75rem 'JetBrains Mono',monospace;color:var(--muted);min-width:44px;text-align:center}
 
-/* ===== Skills: 3D box stack ===== */
-.skills-ui{display:grid;grid-template-columns:.85fr 1.15fr;gap:30px;align-items:center}
-.stack3d{position:relative;height:410px;perspective:1300px;display:grid;place-items:center}
-.stk{position:relative;width:230px;height:230px;transform-style:preserve-3d;transform:rotateX(60deg) rotateZ(45deg) translateY(66px);transition:transform .9s cubic-bezier(.2,.8,.2,1)}
-.stack3d:hover .stk{transform:rotateX(56deg) rotateZ(54deg) translateY(66px)}
-.layer{--gap:42px;position:absolute;inset:0;display:block;padding:0;text-align:left;cursor:pointer;color:#fff;border:1px solid color-mix(in srgb,var(--c1) 80%,#fff);border-radius:18px;background:radial-gradient(circle,rgba(255,255,255,.26) 1.3px,transparent 1.8px) 0 0/17px 17px,linear-gradient(135deg,color-mix(in srgb,var(--c1) 58%,transparent),color-mix(in srgb,var(--c2) 34%,transparent));transform:translateZ(calc(var(--i)*var(--gap))) translateX(var(--sx,0px));transform-style:preserve-3d;box-shadow:0 0 26px color-mix(in srgb,var(--c1) 26%,transparent);transition:transform .7s cubic-bezier(.2,.8,.2,1),box-shadow .4s,filter .4s}
-.layer::before,.layer::after{content:"";position:absolute;inset:-1px;border-radius:18px;background:color-mix(in srgb,var(--c1) 52%,#000);transform:translateZ(-6px);z-index:-1}
-.layer::after{transform:translateZ(-12px);background:color-mix(in srgb,var(--c1) 34%,#000)}
-.layer span{position:absolute;left:16px;bottom:9px;font:700 .72rem 'JetBrains Mono',monospace;letter-spacing:.04em;white-space:nowrap;text-shadow:0 0 12px var(--c1),0 1px 2px rgba(0,0,0,.45);pointer-events:none}
-.layer:hover{--sx:14px;filter:brightness(1.15)}
-.layer.on{--sx:72px;box-shadow:0 0 46px var(--c1),inset 0 0 0 2px var(--c1);filter:brightness(1.25) saturate(1.2)}
+/* ===== Skills: 3D tower ===== */
+.skills-ui{--c1:#2DD4BF;--c2:#38BDF8;display:grid;grid-template-columns:.9fr 1.1fr;gap:36px;align-items:center;margin-top:70px}
+.stack3d{--size:230px;--gap:70px;--ty:151px;position:relative;height:540px;perspective:1500px;display:grid;place-items:center}
+.stack3d::before{content:"";position:absolute;left:50%;bottom:34px;width:86%;height:130px;transform:translateX(-50%);background:radial-gradient(ellipse at center,color-mix(in srgb,var(--c1) 40%,transparent),transparent 68%);filter:blur(20px);pointer-events:none;transition:background .8s}
+.stk{--rx:60deg;--rz:45deg;position:relative;width:var(--size);height:var(--size);transform-style:preserve-3d;transform:translateY(var(--ty)) rotateX(var(--rx)) rotateZ(var(--rz))}
+.floor{position:absolute;inset:-36px;border-radius:26px;transform:translateZ(-24px);pointer-events:none;opacity:.75;border:1px solid color-mix(in srgb,var(--c1) 50%,transparent);background:linear-gradient(color-mix(in srgb,var(--c1) 30%,transparent) 1px,transparent 1px) 0 0/24px 24px,linear-gradient(90deg,color-mix(in srgb,var(--c1) 30%,transparent) 1px,transparent 1px) 0 0/24px 24px;box-shadow:0 0 70px color-mix(in srgb,var(--c1) 24%,transparent)}
+.pillar{position:absolute;width:2px;height:calc(var(--gap)*5);transform-origin:0 0;transform:rotateX(90deg);pointer-events:none;opacity:.65;background:linear-gradient(to bottom,color-mix(in srgb,var(--c1) 80%,#fff),transparent)}
+.pillar.a{left:0;top:0}.pillar.b{left:100%;top:0}.pillar.c{left:0;top:100%}.pillar.d{left:100%;top:100%}
+.layer{position:absolute;inset:0;display:block;padding:0;text-align:left;cursor:pointer;color:#fff;border:1px solid color-mix(in srgb,var(--c1) 85%,#fff);border-radius:20px;background:radial-gradient(circle,rgba(255,255,255,.22) 1.2px,transparent 1.7px) 0 0/16px 16px,linear-gradient(135deg,color-mix(in srgb,var(--c1) 55%,transparent),color-mix(in srgb,var(--c2) 30%,transparent));transform:translateZ(calc(var(--i)*var(--gap) + var(--lz,0px))) translateX(var(--sx,0px));transform-style:preserve-3d;box-shadow:0 0 28px color-mix(in srgb,var(--c1) 30%,transparent),inset 0 0 30px color-mix(in srgb,var(--c1) 32%,transparent);transition:transform .7s cubic-bezier(.2,.8,.2,1),box-shadow .4s,filter .4s}
+.layer::before,.layer::after{content:"";position:absolute;inset:-1px;border-radius:20px;background:color-mix(in srgb,var(--c1) 52%,#000);transform:translateZ(-7px);z-index:-1}
+.layer::after{transform:translateZ(-14px);background:color-mix(in srgb,var(--c1) 34%,#000)}
+.layer .glyph{position:absolute;inset:0;display:grid;place-items:center;font:800 3.1rem 'JetBrains Mono',monospace;letter-spacing:-.05em;color:transparent;-webkit-text-stroke:1.5px color-mix(in srgb,var(--c1) 35%,#fff);text-shadow:0 0 24px var(--c1);transition:color .4s}
+.layer .no{position:absolute;left:16px;top:11px;font:500 .62rem 'JetBrains Mono',monospace;letter-spacing:.14em;opacity:.85}
+.layer .lab{position:absolute;left:16px;bottom:11px;font:700 .68rem 'JetBrains Mono',monospace;letter-spacing:.05em;white-space:nowrap;text-shadow:0 0 12px var(--c1),0 1px 2px rgba(0,0,0,.5)}
+.layer:hover{--sx:16px;filter:brightness(1.15)}
+.layer.on{--sx:88px;--lz:30px;box-shadow:0 0 52px var(--c1),inset 0 0 0 2px var(--c1),inset 0 0 36px color-mix(in srgb,var(--c1) 40%,transparent);filter:brightness(1.25) saturate(1.2)}
+.layer.on .glyph{color:rgba(255,255,255,.92);-webkit-text-stroke:0}
 .stk.has .layer:not(.on){filter:saturate(.55) brightness(.8)}
 .stk.has .layer:not(.on):hover{filter:brightness(1.05)}
-.skills-panel{--c1:#2DD4BF;--c2:#38BDF8}
+
 .sk-hint{font:500 .72rem 'JetBrains Mono',monospace;letter-spacing:.12em;text-transform:uppercase;color:var(--muted);margin-bottom:14px}
 .sk-tabs{display:grid;grid-template-columns:repeat(3,1fr);gap:10px;margin-bottom:18px}
 .sk-tab{display:flex;align-items:center;gap:10px;padding:12px 14px;border-radius:14px;border:1px solid var(--border);background:var(--card);color:var(--text);font:600 .85rem 'Space Grotesk',sans-serif;cursor:pointer;text-align:left;line-height:1.25;transition:border-color .3s,background .3s,transform .2s}
 .sk-tab i{flex:none;width:10px;height:10px;border-radius:3px;background:var(--d);box-shadow:0 0 10px var(--d)}
 .sk-tab:hover{transform:translateY(-2px)}
 .sk-tab.on{border-color:var(--d);background:color-mix(in srgb,var(--d) 14%,var(--card))}
-.sk-view{border:1px solid var(--border);border-radius:20px;padding:22px;background:var(--card);min-height:170px;position:relative;overflow:hidden}
+.sk-view{border:1px solid var(--border);border-radius:20px;padding:24px 22px 28px;background:var(--card);min-height:190px;position:relative;overflow:hidden}
 .sk-view::before{content:"";position:absolute;left:0;top:0;height:3px;width:100%;background:linear-gradient(90deg,var(--c1),var(--c2))}
-.sk-view h3{font-size:1.1rem;margin:4px 0 14px;display:flex;justify-content:space-between;align-items:baseline;gap:10px}
+.sk-view::after{content:attr(data-n);position:absolute;right:14px;bottom:-18px;font:800 7rem/1 'JetBrains Mono',monospace;opacity:.07;pointer-events:none;color:var(--c1)}
+.sk-view h3{font-size:1.1rem;margin:4px 0 14px;display:flex;justify-content:space-between;align-items:baseline;gap:10px;position:relative}
 .sk-view h3 em{font:500 .7rem 'JetBrains Mono',monospace;color:var(--muted);font-style:normal}
-.sk-tags{display:flex;flex-wrap:wrap;gap:10px}
+.sk-tags{display:flex;flex-wrap:wrap;gap:10px;position:relative}
 .sk-tags span{font:500 .82rem 'JetBrains Mono',monospace;padding:7px 14px;border-radius:999px;border:1px solid color-mix(in srgb,var(--c1) 55%,transparent);background:color-mix(in srgb,var(--c1) 16%,transparent);animation:tagIn .45s both}
+.sk-bar{position:absolute;left:0;bottom:0;height:3px;width:100%;transform-origin:0 50%;background:linear-gradient(90deg,var(--c1),var(--c2));opacity:.85;animation:skbar 4.5s linear both}
+.skills-ui.manual .sk-bar{display:none}
+@keyframes skbar{from{transform:scaleX(0)}to{transform:scaleX(1)}}
 @keyframes tagIn{from{opacity:0;transform:translateY(10px) scale(.92)}to{opacity:1;transform:none}}
-@media(max-width:900px){.skills-ui{grid-template-columns:1fr}.stack3d{height:340px}.stk{width:180px;height:180px;transform:rotateX(60deg) rotateZ(45deg) translateY(38px)}.stack3d:hover .stk{transform:rotateX(56deg) rotateZ(54deg) translateY(38px)}.layer{--gap:32px}.layer span{font-size:.6rem;left:11px;bottom:7px}.layer.on{--sx:54px}}
+@media(max-width:900px){.skills-ui{grid-template-columns:1fr;gap:6px;margin-top:50px}.stack3d{--size:170px;--gap:50px;--ty:108px;height:420px}.layer .glyph{font-size:2.2rem}.layer .lab{font-size:.56rem;left:11px;bottom:8px}.layer .no{left:11px;top:8px}.layer.on{--sx:62px;--lz:22px}}
 @media(max-width:520px){.sk-tabs{grid-template-columns:repeat(2,1fr)}}
 
 /* ===== Leadership: polaroid certificates ===== */
@@ -824,31 +834,42 @@ resize();addEventListener('resize',resize);
  }
 })();
 
-/* ===== Skills: 3D box stack ===== */
+/* ===== Skills: 3D tower ===== */
 (function(){
  const SK=[
-  ['Data & AI','#2DD4BF','#38BDF8',['LLMs','RAG','NLP','Computer Vision','Embeddings','Vector search','Scikit-learn','TensorFlow / Keras']],
-  ['Data science & MLOps','#FBBF24','#FB923C',['Pandas','NumPy','Matplotlib','FastAPI','Django','CI/CD','Model deployment','Docker']],
-  ['Languages','#A78BFA','#818CF8',['Python','Java','C / C++','JavaScript / TypeScript','PHP','C# / .NET']],
-  ['Web & Mobile','#F472B6','#E879F9',['React','Next.js','Angular','Node.js','Django','Spring','Symfony','Flutter']],
-  ['Databases & DevOps','#60A5FA','#38BDF8',['MySQL','PostgreSQL','SQL Server','MongoDB','Vector databases','Docker','GitLab CI']],
-  ['Tools','#FB7185','#F97316',['Git / GitHub','Postman','Jupyter','Scrum','UML','Figma']]];
- const stk=document.getElementById('stk'),tabs=document.getElementById('skTabs'),view=document.getElementById('skView'),panel=document.querySelector('.skills-panel');
- if(!stk)return;
- const n=SK.length;
- stk.innerHTML=SK.map((s,i)=>'<button class="layer" aria-label="'+s[0]+'" data-i="'+i+'" style="--c1:'+s[1]+';--c2:'+s[2]+';--i:'+(n-1-i)+'"><span>0'+(i+1)+' · '+s[0]+'</span></button>').join('');
+  ['Data & AI','#2DD4BF','#38BDF8',['LLMs','RAG','NLP','Computer Vision','Embeddings','Vector search','Scikit-learn','TensorFlow / Keras'],'AI'],
+  ['Data science & MLOps','#FBBF24','#FB923C',['Pandas','NumPy','Matplotlib','FastAPI','Django','CI/CD','Model deployment','Docker'],'ML'],
+  ['Languages','#A78BFA','#818CF8',['Python','Java','C / C++','JavaScript / TypeScript','PHP','C# / .NET'],'{ }'],
+  ['Web & Mobile','#F472B6','#E879F9',['React','Next.js','Angular','Node.js','Django','Spring','Symfony','Flutter'],'</>'],
+  ['Databases & DevOps','#60A5FA','#38BDF8',['MySQL','PostgreSQL','SQL Server','MongoDB','Vector databases','Docker','GitLab CI'],'DB'],
+  ['Tools','#FB7185','#F97316',['Git / GitHub','Postman','Jupyter','Scrum','UML','Figma'],'>_']];
+ const ui=document.querySelector('.skills-ui'),stk=document.getElementById('stk'),tabs=document.getElementById('skTabs'),view=document.getElementById('skView');
+ if(!ui||!stk)return;
+ const n=SK.length,stage=stk.parentNode,reduce=matchMedia('(prefers-reduced-motion:reduce)').matches;
+ stk.innerHTML='<i class="floor"></i><i class="pillar a"></i><i class="pillar b"></i><i class="pillar c"></i><i class="pillar d"></i>'
+  +SK.map((s,i)=>'<button class="layer" aria-label="'+s[0]+'" data-i="'+i+'" style="--c1:'+s[1]+';--c2:'+s[2]+';--i:'+(n-1-i)+'"><span class="no">0'+(i+1)+'</span><span class="glyph">'+s[4]+'</span><span class="lab">'+s[0]+'</span></button>').join('');
  tabs.innerHTML=SK.map((s,i)=>'<button class="sk-tab" data-i="'+i+'" style="--d:'+s[1]+'"><i></i>'+s[0]+'</button>').join('');
  let cur=0,auto=true;
  function pick(i){cur=i;const s=SK[i];
   stk.classList.add('has');
   stk.querySelectorAll('.layer').forEach((l,j)=>l.classList.toggle('on',j===i));
   tabs.querySelectorAll('.sk-tab').forEach((t,j)=>t.classList.toggle('on',j===i));
-  panel.style.setProperty('--c1',s[1]);panel.style.setProperty('--c2',s[2]);
-  view.innerHTML='<h3>'+s[0]+'<em>'+s[3].length+' skills</em></h3><div class="sk-tags">'+s[3].map((t,k)=>'<span style="animation-delay:'+(k*45)+'ms">'+t+'</span>').join('')+'</div>'}
- const user=e=>{const b=e.target.closest('[data-i]');if(!b)return;auto=false;pick(+b.dataset.i)};
+  ui.style.setProperty('--c1',s[1]);ui.style.setProperty('--c2',s[2]);
+  view.dataset.n='0'+(i+1);
+  view.innerHTML='<h3>'+s[0]+'<em>'+s[3].length+' skills</em></h3><div class="sk-tags">'+s[3].map((t,k)=>'<span style="animation-delay:'+(k*45)+'ms">'+t+'</span>').join('')+'</div><i class="sk-bar"></i>'}
+ const user=e=>{const b=e.target.closest('[data-i]');if(!b)return;auto=false;ui.classList.add('manual');pick(+b.dataset.i)};
  stk.addEventListener('click',user);tabs.addEventListener('click',user);
  pick(0);
  setInterval(()=>{if(auto&&!document.hidden)pick((cur+1)%n)},4500);
+
+ // the tower follows the mouse and sways slowly on its own
+ let tx=0,ty=0,rz=0,rx=0,vis=true;
+ stage.addEventListener('pointermove',e=>{if(e.pointerType!=='mouse')return;const r=stage.getBoundingClientRect();tx=((e.clientX-r.left)/r.width-.5)*2;ty=((e.clientY-r.top)/r.height-.5)*2});
+ stage.addEventListener('pointerleave',()=>{tx=0;ty=0});
+ new IntersectionObserver(es=>{vis=es[0].isIntersecting}).observe(stage);
+ (function loop(t){requestAnimationFrame(loop);if(!vis||reduce)return;
+  rz+=((tx*22+Math.sin(t/2600)*5)-rz)*.06;rx+=((-ty*6)-rx)*.06;
+  stk.style.setProperty('--rz',(45+rz).toFixed(2)+'deg');stk.style.setProperty('--rx',(60+rx).toFixed(2)+'deg')})(0);
 })();
 
 /* ===== logo, creative About, education timeline, leadership, experience carousel ===== */
